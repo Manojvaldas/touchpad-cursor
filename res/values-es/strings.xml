@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Touchpad Cursor</string>
+    <string name="service_label">Touchpad Cursor</string>
+    <string name="service_description">Convierte el área interna de la pantalla en un touchpad con cursor flotante, inyectando clics, arrastre simultáneo en vivo y desplazamiento suave.</string>
+
+    <string name="status_service_active">Servicio de accesibilidad: activo</string>
+    <string name="status_service_inactive">Servicio de accesibilidad: inactivo</string>
+    <string name="btn_open_accessibility">Abrir Accesibilidad</string>
+    <string name="status_notif_missing">Permiso de notificaciones pendiente (Android 13+)</string>
+    <string name="btn_grant_notif">Permitir notificaciones</string>
+
+    <string name="injection_mode_mouse_bridge">Motor activo: Evdev Real-Time V5 (autenticado)</string>
+    <string name="injection_mode_bridge_no_evdev">Motor V5 conectado sin evdev (clic rápido + desplazamiento al soltar)</string>
+    <string name="injection_mode_split_hole">Motor activo: Accesibilidad — hueco real (sin arrastre en vivo)</string>
+    <string name="injection_mode_bridge_outdated">Motor ADB desactualizado (versión antigua en ejecución)</string>
+    <string name="injection_mode_bridge_auth_failed">Token de autenticación del Motor V5 pendiente</string>
+    <string name="injection_mode_bridge_security">Motor Mouse ADB bloqueado: activa \"Depuración USB (Ajustes de seguridad)\"</string>
+    <string name="injection_mode_pending">Motor activo: esperando activación del servicio</string>
+
+    <string name="injection_mode_bridge_note">Conectado a MouseBridgeDaemon V5 con autenticación mutua HMAC-SHA256 y lectura directa de la pantalla táctil (/dev/input/eventX). ¡Arrastre simultáneo a 120 FPS y desplazamiento píxel a píxel activos!</string>
+    <string name="injection_mode_no_evdev_note">El daemon V5 está conectado y autenticado para clics instantáneos y desplazamiento suave al soltar, pero no pudo leer /dev/input/eventX en este dispositivo (sin arrastre simultáneo).</string>
+    <string name="injection_mode_outdated_note">Una instancia antigua del daemon (sin autenticación mutua V5) sigue ejecutándose en el dispositivo. Copia y ejecuta el comando ADB de abajo (detiene el proceso anterior e inicia V5) y luego toca Reconectar.</string>
+    <string name="injection_mode_auth_failed_note">El daemon V5 rechazó la conexión porque el token de sesión cambió o aún no se sincronizó. Toca Reconectar o reinicia el daemon mediante ADB abajo para reenviar el token.</string>
+    <string name="injection_mode_split_note">Los clics y el desplazamiento funcionan sin ADB. Para arrastre 100% simultáneo en vivo y desplazamiento píxel a píxel a 120 FPS, inicia el Motor V5 vía ADB abajo (1 comando, sigue activo al desconectar el cable):</string>
+    <string name="injection_mode_security_note">En Xiaomi / HyperOS, activa \"Depuración USB (Ajustes de seguridad)\" en Opciones de desarrollador para permitir inyección de eventos (la misma opción que requiere scrcpy) y toca Reconectar.</string>
+
+    <string name="btn_copy_adb_cmd">Copiar comando ADB</string>
+    <string name="btn_reconnect_bridge">Reconectar</string>
+    <string name="toast_adb_cmd_copied">¡Comando ADB copiado! Ejecútalo en tu PC con el teléfono conectado.</string>
+    <string name="toast_bridge_connected">¡Motor Evdev Real-Time V5 conectado y autenticado!</string>
+    <string name="toast_bridge_no_evdev">Motor V5 conectado sin acceso evdev (arrastre simultáneo no disponible).</string>
+    <string name="toast_bridge_outdated">¡El daemon antiguo sigue activo! Ejecuta el comando ADB de nuevo para reiniciar en V5.</string>
+    <string name="toast_bridge_auth_failed">Token V5 no sincronizado. Toca Reconectar de nuevo o reinicia el daemon vía ADB.</string>
+    <string name="toast_bridge_not_running">Daemon no encontrado en 127.0.0.1:41973. Ejecuta el comando ADB primero.</string>
+    <string name="toast_drag_needs_bridge">Para arrastre simultáneo en vivo, inicia/actualiza el Motor V5 en Ajustes</string>
+
+    <string name="section_control">Control</string>
+    <string name="pref_enabled_title">Activar modo touchpad</string>
+    <string name="pref_enabled_summary">Muestra el cursor y captura gestos en el área interna de la pantalla</string>
+    <string name="pref_auto_landscape_title">Activar en modo horizontal</string>
+    <string name="pref_auto_landscape_summary">Se activa al girar a horizontal y se desactiva al volver a vertical (permanece activo si ya estaba encendido en vertical)</string>
+    <string name="pref_pause_keyboard_title">Pausar con el teclado</string>
+    <string name="pref_pause_keyboard_summary">Oculta el cursor y libera toda la pantalla mientras el teclado está abierto</string>
+
+    <string name="section_behavior">Comportamiento</string>
+    <string name="pref_sensitivity_title">Sensibilidad del cursor</string>
+    <string name="pref_scroll_speed_title">Velocidad de desplazamiento</string>
+    <string name="pref_margin_title">Margen libre de los bordes</string>
+    <string name="pref_invert_scroll_title">Invertir desplazamiento</string>
+    <string name="pref_invert_scroll_summary">Invierte la dirección del desplazamiento con dos dedos</string>
+    <string name="pref_scroll_mode_title">Desplazamiento sin Motor ADB (respaldo)</string>
+    <string name="scroll_mode_live_hybrid">Simultáneo por pasos + ajuste fino</string>
+    <string name="scroll_mode_exact_gesture">Exacto 1:1 suave al soltar (sin inercia)</string>
+    <string name="pref_drag_mode_title">Activación del arrastre</string>
+    <string name="drag_mode_double_tap_hold">Doble toque y mantener en el 2.º (predeterminado)</string>
+    <string name="drag_mode_single_hold">Tocar y mantener 1 dedo (300 ms — clic 0 ms)</string>
+    <string name="pref_double_tap_delay_title">Retraso del clic (evita clic antes de arrastrar)</string>
+    <string name="pref_double_tap_delay_summary">Espera este tiempo tras el 1.º toque para confirmar si vas a arrastrar. Solo aplica al modo \"doble toque y mantener\".</string>
+    <string name="double_tap_delay_zero">0 ms (instantáneo)</string>
+    <string name="pref_right_click_title">Clic derecho (menú contextual)</string>
+    <string name="right_click_two_fingers">Dos dedos quietos (&lt; 320 ms)</string>
+    <string name="right_click_long_press">Pulsación larga (1 dedo)</string>
+
+    <string name="section_appearance">Apariencia</string>
+    <string name="pref_show_border_title">Contorno del área del touchpad</string>
+    <string name="pref_show_border_summary">Línea fina azul translúcida de 1 dp alrededor del área activa</string>
+    <string name="pref_show_click_ring_title">Anillo azul de confirmación de clic</string>
+    <string name="pref_show_click_ring_summary">Muestra un anillo azul en el punto de clic al tocar</string>
+
+    <string name="section_gestures">Referencia rápida de gestos</string>
+    <string name="gestures_summary">• 1 dedo deslizando: mueve el cursor\n• 1 dedo toque corto (&lt; 320 ms): clic izquierdo\n• 2 toques seguidos (&lt; 320 ms): doble clic en el cursor\n• Doble toque y mantener en el 2.º (predeterminado) o mantener 1 dedo (300 ms): arrastre simultáneo en vivo (cruz sobre halo)\n• 2 dedos: desplazamiento simultáneo (vertical u horizontal)\n• 2 dedos quietos (&lt; 320 ms): clic derecho\n• 3 dedos (&lt; 450 ms): desactiva el modo touchpad</string>
+
+    <string name="notif_channel_name">Control del Touchpad</string>
+    <string name="notif_channel_desc">Notificación persistente para pausar, configurar o salir del modo touchpad</string>
+    <string name="notif_title_active">Touchpad activo</string>
+    <string name="notif_title_paused">Touchpad pausado</string>
+    <string name="notif_title_keyboard">Touchpad pausado (teclado abierto)</string>
+    <string name="notif_action_pause">Pausar</string>
+    <string name="notif_action_resume">Reanudar</string>
+    <string name="notif_action_settings">Ajustes</string>
+    <string name="notif_action_exit">Salir</string>
+
+    <string name="toast_touchpad_deactivated">Modo touchpad desactivado</string>
+    <string name="toast_enable_service_first">Activa primero el servicio de accesibilidad \"Touchpad Cursor\"</string>
+</resources>

@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a bug or compatibility issue on your Android device
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Touchpad Cursor...
+        2. Enable ...
+        3. Perform gesture ...
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model & Android / ROM version
+      placeholder: "e.g. POCO X5 5G — Android 14 / HyperOS 1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: Shown in the Settings title bar (e.g. v3.6.1 build 11)
+      placeholder: "v3.6.1 (build 11)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine_mode
+    attributes:
+      label: Active Engine status
+      options:
+        - "Evdev Real-Time V5 (green card)"
+        - "V5 connected without evdev"
+        - "Accessibility fallback (no ADB daemon)"
+        - "Auth failed / Outdated daemon / Security blocked"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostic line or logs (optional)
+      description: "Paste the diagnostic summary line from Settings or /data/local/tmp/touchpad-bridge.log. Never paste private tokens."
+      render: shell
+    validations:
+      required: false

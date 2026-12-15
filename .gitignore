@@ -1,0 +1,27 @@
+# Build outputs & compiled artifacts
+build/
+dist/
+*.apk
+*.idsig
+*.dex
+*.class
+
+# Private signing keystores (NEVER commit release keys!)
+keystore/
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Local AI agent instructions
+AGENTS.md
+
+# Editor / IDE / OS temporary files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Touchpad Cursor</string>
+    <string name="service_label">Touchpad Cursor</string>
+    <string name="service_description">Turns the inner area of the screen into a touchpad with a floating cursor, injecting clicks, live simultaneous dragging, and smooth scrolling.</string>
+
+    <string name="status_service_active">Accessibility service: active</string>
+    <string name="status_service_inactive">Accessibility service: inactive</string>
+    <string name="btn_open_accessibility">Open Accessibility</string>
+    <string name="status_notif_missing">Notification permission pending (Android 13+)</string>
+    <string name="btn_grant_notif">Allow notifications</string>
+
+    <string name="injection_mode_mouse_bridge">Active engine: Evdev Real-Time V5 (authenticated)</string>
+    <string name="injection_mode_bridge_no_evdev">V5 engine connected without evdev (fast click + scroll on release)</string>
+    <string name="injection_mode_split_hole">Active engine: Accessibility — real hole (no live drag)</string>
+    <string name="injection_mode_bridge_outdated">Outdated ADB engine (older daemon version running)</string>
+    <string name="injection_mode_bridge_auth_failed">V5 Engine authentication token pending</string>
+    <string name="injection_mode_bridge_security">ADB Mouse Engine blocked: enable \"USB debugging (Security settings)\"</string>
+    <string name="injection_mode_pending">Active engine: waiting for service activation</string>
+
+    <string name="injection_mode_bridge_note">Connected to MouseBridgeDaemon V5 with mutual HMAC-SHA256 authentication and direct touchscreen reading (/dev/input/eventX). 120 FPS simultaneous live drag and pixel-exact live scrolling active!</string>
+    <string name="injection_mode_no_evdev_note">The V5 daemon is connected and authenticated for instant clicks and smooth scroll on release, but could not read /dev/input/eventX on this device (simultaneous drag unavailable).</string>
+    <string name="injection_mode_outdated_note">An older daemon instance (without V5 mutual auth) is still running on this device. Copy and run the ADB command below (it stops the old process and starts V5), then tap Reconnect.</string>
+    <string name="injection_mode_auth_failed_note">The V5 daemon rejected the handshake because the session token changed or has not synced yet. Tap Reconnect or restart the daemon via ADB below to re-deliver the token.</string>
+    <string name="injection_mode_split_note">Clicks and scrolling work without ADB. For 100% simultaneous live drag and 120 FPS pixel-exact scrolling, start the V5 Engine via ADB below (1 command, keeps running after unplugging USB):</string>
+    <string name="injection_mode_security_note">On Xiaomi / HyperOS, enable \"USB debugging (Security settings)\" in Developer options to allow event injection (same toggle required by scrcpy), then tap Reconnect.</string>
+
+    <string name="btn_copy_adb_cmd">Copy ADB command</string>
+    <string name="btn_reconnect_bridge">Reconnect</string>
+    <string name="toast_adb_cmd_copied">ADB command copied! Run it on your PC with the phone connected.</string>
+    <string name="toast_bridge_connected">Evdev Real-Time V5 Engine connected and authenticated!</string>
+    <string name="toast_bridge_no_evdev">V5 Engine connected without evdev access (simultaneous drag unavailable).</string>
+    <string name="toast_bridge_outdated">Old daemon still running! Run the ADB command again to restart on V5.</string>
+    <string name="toast_bridge_auth_failed">V5 token not synced. Tap Reconnect again or restart the daemon via ADB.</string>
+    <string name="toast_bridge_not_running">Daemon not found on 127.0.0.1:41973. Run the ADB command first.</string>
+    <string name="toast_drag_needs_bridge">For live simultaneous drag, start/update the V5 Engine in Settings</string>
+
+    <string name="section_control">Control</string>
+    <string name="pref_enabled_title">Enable touchpad mode</string>
+    <string name="pref_enabled_summary">Shows the cursor and captures gestures in the inner screen area</string>
+    <string name="pref_auto_landscape_title">Auto-enable in landscape</string>
+    <string name="pref_auto_landscape_summary">Enables when rotating to landscape and disables when returning to portrait (stays on if manually enabled in portrait)</string>
+    <string name="pref_pause_keyboard_title">Pause with keyboard</string>
+    <string name="pref_pause_keyboard_summary">Hides the cursor and frees the entire screen while the keyboard is open</string>
+
+    <string name="section_behavior">Behavior</string>
+    <string name="pref_sensitivity_title">Cursor sensitivity</string>
+    <string name="pref_scroll_speed_title">Scroll speed</string>
+    <string name="pref_margin_title">Free edge margin</string>
+    <string name="pref_invert_scroll_title">Invert scroll</string>
+    <string name="pref_invert_scroll_summary">Reverses two-finger scroll direction</string>
+    <string name="pref_scroll_mode_title">Scroll without ADB Engine (fallback)</string>
+    <string name="scroll_mode_live_hybrid">Stepwise live + fine adjustment</string>
+    <string name="scroll_mode_exact_gesture">Exact 1:1 smooth on release (no fling)</string>
+    <string name="pref_drag_mode_title">Drag activation</string>
+    <string name="drag_mode_double_tap_hold">Double-tap and hold on 2nd tap (default)</string>
+    <string name="drag_mode_single_hold">Touch and hold 1 finger (300 ms — 0 ms click)</string>
+    <string name="pref_double_tap_delay_title">Click delay (prevents pre-click before drag)</string>
+    <string name="pref_double_tap_delay_summary">Waits this long after the 1st tap to see if you are starting a drag. Only applies to \"double-tap and hold\" mode.</string>
+    <string name="double_tap_delay_zero">0 ms (instant)</string>
+    <string name="pref_right_click_title">Right click (context menu)</string>
+    <string name="right_click_two_fingers">Two stationary fingers (&lt; 320 ms)</string>
+    <string name="right_click_long_press">Long press (1 finger)</string>
+
+    <string name="section_appearance">Appearance</string>
+    <string name="pref_show_border_title">Touchpad area border</string>
+    <string name="pref_show_border_summary">Thin 1 dp translucent blue outline around the active area</string>
+    <string name="pref_show_click_ring_title">Blue click confirmation ring</string>
+    <string name="pref_show_click_ring_summary">Shows a brief blue ring at the click point on tap</string>
+
+    <string name="section_gestures">Quick gesture reference</string>
+    <string name="gestures_summary">• 1 finger drag: moves cursor\n• 1 finger short tap (&lt; 320 ms): left click\n• 2 consecutive taps (&lt; 320 ms): double-click on cursor\n• Double-tap &amp; hold on 2nd (default) or hold 1 finger (300 ms): live simultaneous drag (cross over halo)\n• 2 fingers: live simultaneous scroll (vertical or horizontal)\n• 2 stationary fingers (&lt; 320 ms): right click\n• 3 fingers (&lt; 450 ms): disables touchpad mode</string>
+
+    <string name="notif_channel_name">Touchpad Control</string>
+    <string name="notif_channel_desc">Persistent notification to pause, configure, or exit touchpad mode</string>
+    <string name="notif_title_active">Touchpad active</string>
+    <string name="notif_title_paused">Touchpad paused</string>
+    <string name="notif_title_keyboard">Touchpad paused (keyboard open)</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_settings">Settings</string>
+    <string name="notif_action_exit">Exit</string>
+
+    <string name="toast_touchpad_deactivated">Touchpad mode disabled</string>
+    <string name="toast_enable_service_first">Enable the \"Touchpad Cursor\" accessibility service first</string>
+</resources>
