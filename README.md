@@ -2,6 +2,10 @@
 
 # Touchpad Cursor
 
+[![CI — Unit Tests & APK Build](https://github.com/Sketchydude/touchpad-cursor/actions/workflows/ci.yml/badge.svg)](https://github.com/Sketchydude/touchpad-cursor/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/Sketchydude/touchpad-cursor)](https://github.com/Sketchydude/touchpad-cursor/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Native Android application (**100% pure Java 11**, **zero third-party libraries**, **no Gradle**, **no JNI**, **no root**) that turns the inner area of your phone's screen into a laptop-style touchpad controlling a floating cursor — featuring **120 FPS simultaneous live dragging** and **continuous pixel-exact 2-finger scrolling**.
 
 Screen edges remain untouched so Android's system navigation gestures always keep working.
@@ -9,6 +13,14 @@ Screen edges remain untouched so Android's system navigation gestures always kee
 - **Languages built into the app:** English, Português, Español
 - **Android support:** Android 8.0+ (API 26–34+, verified on Android 14 / HyperOS)
 - **Privacy first:** zero telemetry, zero ads, zero external network access, 100% open-source and auditable
+
+---
+
+## Screenshots
+
+| Floating cursor, touchpad border & Evdev V5 active | Drag, click delay, appearance & gestures |
+| :---: | :---: |
+| <img src="docs/screenshots/cursor-overlay-v5.png" alt="Floating cursor and Evdev V5 authenticated status" width="280" /> | <img src="docs/screenshots/settings-gestures.png" alt="Drag activation, click delay, and gesture reference" width="280" /> |
 
 ---
 

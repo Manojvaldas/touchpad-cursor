@@ -2,6 +2,10 @@
 
 # Touchpad Cursor
 
+[![CI — Unit Tests & APK Build](https://github.com/Sketchydude/touchpad-cursor/actions/workflows/ci.yml/badge.svg)](https://github.com/Sketchydude/touchpad-cursor/actions/workflows/ci.yml)
+[![Última Release](https://img.shields.io/github/v/release/Sketchydude/touchpad-cursor)](https://github.com/Sketchydude/touchpad-cursor/releases/latest)
+[![Licencia: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Aplicación nativa de Android (**100% Java 11 puro**, **cero dependencias externas**, **sin Gradle**, **sin JNI**, **sin root**) que convierte el área interna de la pantalla de tu teléfono en un touchpad estilo portátil para controlar un cursor flotante — con **arrastre simultáneo en vivo a 120 FPS** y **desplazamiento continuo píxel a píxel con 2 dedos**.
 
 Los bordes de la pantalla permanecen siempre libres para que los gestos de navegación del sistema sigan funcionando con normalidad.
@@ -9,6 +13,14 @@ Los bordes de la pantalla permanecen siempre libres para que los gestos de naveg
 - **Idiomas integrados en la app:** Español, English, Português
 - **Compatibilidad:** Android 8.0+ (API 26–34+, verificado en Android 14 / HyperOS)
 - **Privacidad ante todo:** cero telemetría, cero anuncios, cero acceso a internet externo, 100% código abierto y auditable
+
+---
+
+## Capturas de Pantalla
+
+| Cursor flotante, contorno del touchpad y Motor V5 activo | Arrastre, retraso del clic, apariencia y gestos |
+| :---: | :---: |
+| <img src="docs/screenshots/cursor-overlay-v5.png" alt="Cursor flotante y Motor Evdev V5 autenticado" width="280" /> | <img src="docs/screenshots/settings-gestures.png" alt="Activación del arrastre, retraso del clic y referencia de gestos" width="280" /> |
 
 ---
 
