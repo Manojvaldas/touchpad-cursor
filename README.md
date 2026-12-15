@@ -85,6 +85,9 @@ Xiaomi / HyperOS enforces extra installation and injection guards. Follow this e
 5. Open **Settings → Accessibility → Downloaded apps** and enable **Touchpad Cursor**.
 6. Start the **Evdev Real-Time V5 Engine** below.
 
+> [!WARNING]
+> **HyperOS System Optimization side effect:** Disabling **Turn on system optimization** resets your wallpapers back to the system default. Once the APK installation is finished, you can safely turn **System optimization** back ON and re-apply your chosen wallpaper — your chosen icon pack will automatically be restored when you apply your wallpaper.
+
 ---
 
 ## Starting the Evdev Real-Time V5 Engine (Optional, ADB, No Root)

@@ -85,6 +85,9 @@ No **Xiaomi / HyperOS**, o bloqueio de instalação externa e injeção exige es
 5. Abra **Configurações → Acessibilidade → Apps transferidos** e ative **Touchpad Cursor**.
 6. Inicie o **Motor Evdev Real-Time V5** abaixo.
 
+> [!WARNING]
+> **Efeito colateral da Otimização do sistema no HyperOS:** Ao desativar **Ativar otimização do sistema**, os planos de fundo retornam ao padrão do sistema. Após concluir a instalação do APK, basta religar a **Otimização do sistema** e reaplicar o plano de fundo escolhido — o pacote de ícones que você estava usando volta automaticamente ao aplicar o plano de fundo.
+
 ---
 
 ## Iniciando o Motor Evdev Real-Time V5 (Opcional, ADB, sem root)
