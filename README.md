@@ -18,9 +18,9 @@ Screen edges remain untouched so Android's system navigation gestures always kee
 
 ## Screenshots
 
-| Floating cursor, touchpad border & Evdev V5 active | Drag, click delay, appearance & gestures |
-| :---: | :---: |
-| <img src="docs/screenshots/cursor-overlay-v5.png" alt="Floating cursor and Evdev V5 authenticated status" width="280" /> | <img src="docs/screenshots/settings-gestures.png" alt="Drag activation, click delay, and gesture reference" width="280" /> |
+| Dark Mode (Evdev V5 active) | Light Mode (DayNight) | Appearance & Gesture Chips |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/ui-dark-home.png" alt="Dark Mode with Evdev V5 authenticated status" width="240" /> | <img src="docs/screenshots/ui-light-home.png" alt="Light Mode Settings screen" width="240" /> | <img src="docs/screenshots/ui-dark-gestures.png" alt="Appearance settings and structured gesture reference" width="240" /> |
 
 ---
 
@@ -41,7 +41,8 @@ Screen edges remain untouched so Android's system navigation gestures always kee
 
 - **Automatic keyboard pause:** detects `TYPE_INPUT_METHOD` windows via `getWindows()` (without reading any text), hides the cursor, and returns 100% of the screen to the keyboard while open.
 - **Auto-enable in landscape (90° / 270°):** automatically activates the touchpad when rotating to landscape and turns it off when returning to portrait. If the pointer was already enabled manually in portrait, it **stays enabled** upon returning from landscape.
-- **Persistent notification:** quick actions to **Pause/Resume**, open **Settings**, or **Exit**.
+- **Persistent notification & Quick Settings Tile:** quick actions to **Pause/Resume**, open **Settings**, or **Exit**, plus a native Android Quick Settings tile (`Touchpad`) for one-tap toggling from the system shade.
+- **Modern DayNight UI & Material You icon:** automatic Light/Dark theme with adaptive monochrome launcher icon and zero third-party UI libraries.
 - **Live appearance toggles:** thin `1 dp` translucent blue touchpad border and click confirmation ring toggleable without restarting the service.
 
 ---

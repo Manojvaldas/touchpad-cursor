@@ -83,4 +83,36 @@
 
     <string name="toast_touchpad_deactivated">Touchpad mode disabled</string>
     <string name="toast_enable_service_first">Enable the \"Touchpad Cursor\" accessibility service first</string>
+
+    <string name="hero_subtitle_active">Cursor visible — tap to disable</string>
+    <string name="diag_show">Technical details ▾</string>
+    <string name="diag_hide">Hide details ▴</string>
+
+    <string name="badge_v5">V5 • 120 FPS</string>
+    <string name="badge_partial">V5</string>
+    <string name="badge_update">Update</string>
+    <string name="badge_auth">Auth</string>
+    <string name="badge_blocked">Blocked</string>
+    <string name="badge_fallback">Standard</string>
+    <string name="badge_pending">Waiting</string>
+
+    <string name="tile_label">Touchpad</string>
+    <string name="tile_subtitle_active">Active</string>
+    <string name="tile_subtitle_inactive">Off</string>
+    <string name="tile_subtitle_setup">Setup</string>
+
+    <string name="gesture_chip_move">1 finger drag</string>
+    <string name="gesture_desc_move">Moves the floating cursor</string>
+    <string name="gesture_chip_tap">1 short tap</string>
+    <string name="gesture_desc_tap">Left click (&lt; 320 ms)</string>
+    <string name="gesture_chip_double_tap">2 taps</string>
+    <string name="gesture_desc_double_tap">Double-click locked on cursor</string>
+    <string name="gesture_chip_drag">2× tap &amp; hold</string>
+    <string name="gesture_desc_drag">Live simultaneous drag (or hold 1 finger)</string>
+    <string name="gesture_chip_scroll">2 fingers</string>
+    <string name="gesture_desc_scroll">120 FPS live scroll (vertical or horizontal)</string>
+    <string name="gesture_chip_right_click">2 fingers tap</string>
+    <string name="gesture_desc_right_click">Right click / context menu</string>
+    <string name="gesture_chip_three_fingers">3 fingers tap</string>
+    <string name="gesture_desc_three_fingers">Disables touchpad mode</string>
 </resources>

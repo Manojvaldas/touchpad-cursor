@@ -1,7 +1,6 @@
 package com.touchpadcursor;
 
 import android.Manifest;
-import android.app.ActionBar;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -16,6 +15,7 @@ import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.SeekBar;
@@ -26,9 +26,9 @@ import android.widget.Toast;
 import java.util.Locale;
 
 /**
- * Settings and status Activity (also linked via android:settingsActivity in accessibility XML).
- * Displays app version, live engine status (MouseBridgeDaemon Real-Time vs Accessibility Split-Hole),
- * drag activation selector, scroll speed regulator (0.2x - 3.0x), and applies all settings live.
+ * Modern Material-3-inspired Settings and status Activity (also linked via android:settingsActivity).
+ * Supports automatic Light/Dark DayNight themes, hero touchpad toggle, collapsible engine diagnostics,
+ * live preference updates, and zero third-party UI libraries.
  */
 public final class SettingsActivity extends Activity
         implements TouchpadAccessibilityService.StatusListener,
@@ -38,8 +38,14 @@ public final class SettingsActivity extends Activity
 
     private TouchpadPrefs prefs;
     private boolean bindingUi = false;
+    private boolean diagExpanded = false;
+
+    private TextView tvVersionBadge;
+    private View cardHeroToggle;
+    private TextView tvHeroSubtitle;
 
     private View cardServiceStatus;
+    private ImageView ivServiceStatus;
     private TextView tvServiceStatus;
     private Button btnOpenAccessibility;
 
@@ -47,8 +53,11 @@ public final class SettingsActivity extends Activity
     private Button btnGrantNotif;
 
     private View cardInjectionMode;
+    private ImageView ivInjectionMode;
     private TextView tvInjectionMode;
+    private TextView tvEngineBadge;
     private TextView tvInjectionModeNote;
+    private TextView tvToggleDiag;
     private TextView tvBridgeDiag;
     private View containerBridgeActions;
     private Button btnCopyAdbCmd;
@@ -83,25 +92,24 @@ public final class SettingsActivity extends Activity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
-        showVersionSubtitle();
 
         prefs = new TouchpadPrefs(this);
         bindViews();
+        showVersionBadge();
         wireListeners();
         syncUiFromPrefs();
         refreshServiceAndPermissionCards();
     }
 
     @SuppressWarnings("deprecation")
-    private void showVersionSubtitle() {
-        ActionBar bar = getActionBar();
-        if (bar == null) {
+    private void showVersionBadge() {
+        if (tvVersionBadge == null) {
             return;
         }
         try {
             PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
             long code = Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
-            bar.setSubtitle("v" + info.versionName + " (build " + code + ")");
+            tvVersionBadge.setText("v" + info.versionName + " • b" + code);
         } catch (Throwable ignored) {
         }
     }
@@ -127,7 +135,12 @@ public final class SettingsActivity extends Activity
     }
 
     private void bindViews() {
+        tvVersionBadge = findViewById(R.id.tv_version_badge);
+        cardHeroToggle = findViewById(R.id.card_hero_toggle);
+        tvHeroSubtitle = findViewById(R.id.tv_hero_subtitle);
+
         cardServiceStatus = findViewById(R.id.card_service_status);
+        ivServiceStatus = findViewById(R.id.iv_service_status);
         tvServiceStatus = findViewById(R.id.tv_service_status);
         btnOpenAccessibility = findViewById(R.id.btn_open_accessibility);
 
@@ -135,8 +148,11 @@ public final class SettingsActivity extends Activity
         btnGrantNotif = findViewById(R.id.btn_grant_notif);
 
         cardInjectionMode = findViewById(R.id.card_injection_mode);
+        ivInjectionMode = findViewById(R.id.iv_injection_mode);
         tvInjectionMode = findViewById(R.id.tv_injection_mode);
+        tvEngineBadge = findViewById(R.id.tv_engine_badge);
         tvInjectionModeNote = findViewById(R.id.tv_injection_mode_note);
+        tvToggleDiag = findViewById(R.id.tv_toggle_diag);
         tvBridgeDiag = findViewById(R.id.tv_bridge_diag);
         containerBridgeActions = findViewById(R.id.container_bridge_actions);
         btnCopyAdbCmd = findViewById(R.id.btn_copy_adb_cmd);
@@ -176,6 +192,21 @@ public final class SettingsActivity extends Activity
     }
 
     private void wireListeners() {
+        cardHeroToggle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                switchEnabled.toggle();
+            }
+        });
+
+        tvToggleDiag.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                diagExpanded = !diagExpanded;
+                updateDiagVisibility();
+            }
+        });
+
         btnOpenAccessibility.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -249,9 +280,11 @@ public final class SettingsActivity extends Activity
                     bindingUi = true;
                     switchEnabled.setChecked(false);
                     bindingUi = false;
+                    updateHeroCardStyle(false);
                     return;
                 }
                 prefs.setEnabled(isChecked);
+                updateHeroCardStyle(isChecked);
             }
         });
 
@@ -424,7 +457,10 @@ public final class SettingsActivity extends Activity
     private void syncUiFromPrefs() {
         bindingUi = true;
         try {
-            switchEnabled.setChecked(prefs.isEnabled() && TouchpadAccessibilityService.isServiceRunning());
+            boolean active = prefs.isEnabled() && TouchpadAccessibilityService.isServiceRunning();
+            switchEnabled.setChecked(active);
+            updateHeroCardStyle(active);
+
             switchAutoLandscape.setChecked(prefs.isAutoLandscape());
             switchPauseKeyboard.setChecked(prefs.isPauseOnKeyboard());
 
@@ -473,15 +509,38 @@ public final class SettingsActivity extends Activity
         }
     }
 
+    private void updateHeroCardStyle(boolean active) {
+        if (cardHeroToggle != null) {
+            cardHeroToggle.setBackgroundResource(
+                    active ? R.drawable.bg_card_hero_active : R.drawable.bg_card_hero_inactive);
+        }
+        if (tvHeroSubtitle != null) {
+            tvHeroSubtitle.setText(active ? R.string.hero_subtitle_active : R.string.pref_enabled_summary);
+            tvHeroSubtitle.setTextColor(getColor(
+                    active ? R.color.accent_on_container : R.color.text_secondary));
+        }
+    }
+
+    private void updateDiagVisibility() {
+        if (tvBridgeDiag != null) {
+            tvBridgeDiag.setVisibility(diagExpanded ? View.VISIBLE : View.GONE);
+        }
+        if (tvToggleDiag != null) {
+            tvToggleDiag.setText(diagExpanded ? R.string.diag_hide : R.string.diag_show);
+        }
+    }
+
     private void refreshServiceAndPermissionCards() {
         boolean running = TouchpadAccessibilityService.isServiceRunning();
         if (running) {
-            cardServiceStatus.setBackgroundColor(getColor(R.color.status_ok_bg));
+            cardServiceStatus.setBackgroundResource(R.drawable.bg_status_ok);
+            ivServiceStatus.setImageResource(R.drawable.ic_check_circle);
             tvServiceStatus.setTextColor(getColor(R.color.status_ok_text));
             tvServiceStatus.setText(R.string.status_service_active);
             btnOpenAccessibility.setVisibility(View.GONE);
         } else {
-            cardServiceStatus.setBackgroundColor(getColor(R.color.status_warn_bg));
+            cardServiceStatus.setBackgroundResource(R.drawable.bg_status_warn);
+            ivServiceStatus.setImageResource(R.drawable.ic_warning);
             tvServiceStatus.setTextColor(getColor(R.color.status_warn_text));
             tvServiceStatus.setText(R.string.status_service_inactive);
             btnOpenAccessibility.setVisibility(View.VISIBLE);
@@ -499,49 +558,69 @@ public final class SettingsActivity extends Activity
         if (tvBridgeDiag != null) {
             tvBridgeDiag.setText(TouchpadAccessibilityService.getDiagnosticSummary());
         }
+        updateDiagVisibility();
+
         if (!running) {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_info_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_info_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_info, R.drawable.ic_bolt, R.color.status_info_text,
+                    R.drawable.bg_badge_info, R.string.badge_pending);
             tvInjectionMode.setText(R.string.injection_mode_pending);
             tvInjectionModeNote.setText(R.string.injection_mode_split_note);
             containerBridgeActions.setVisibility(View.VISIBLE);
         } else if (bridgeStatus == MouseBridgeClient.Status.CONNECTED) {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_ok_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_ok_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_ok, R.drawable.ic_check_circle, R.color.status_ok_text,
+                    R.drawable.bg_badge_ok, R.string.badge_v5);
             tvInjectionMode.setText(R.string.injection_mode_mouse_bridge);
             tvInjectionModeNote.setText(R.string.injection_mode_bridge_note);
             containerBridgeActions.setVisibility(View.GONE);
         } else if (bridgeStatus == MouseBridgeClient.Status.CONNECTED_NO_EVDEV) {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_warn_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_warn_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_warn, R.drawable.ic_warning, R.color.status_warn_text,
+                    R.drawable.bg_badge_warn, R.string.badge_partial);
             tvInjectionMode.setText(R.string.injection_mode_bridge_no_evdev);
             tvInjectionModeNote.setText(R.string.injection_mode_no_evdev_note);
             containerBridgeActions.setVisibility(View.VISIBLE);
         } else if (bridgeStatus == MouseBridgeClient.Status.OUTDATED_DAEMON) {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_warn_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_warn_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_warn, R.drawable.ic_warning, R.color.status_warn_text,
+                    R.drawable.bg_badge_warn, R.string.badge_update);
             tvInjectionMode.setText(R.string.injection_mode_bridge_outdated);
             tvInjectionModeNote.setText(R.string.injection_mode_outdated_note);
             containerBridgeActions.setVisibility(View.VISIBLE);
         } else if (bridgeStatus == MouseBridgeClient.Status.AUTH_FAILED) {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_warn_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_warn_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_warn, R.drawable.ic_warning, R.color.status_warn_text,
+                    R.drawable.bg_badge_warn, R.string.badge_auth);
             tvInjectionMode.setText(R.string.injection_mode_bridge_auth_failed);
             tvInjectionModeNote.setText(R.string.injection_mode_auth_failed_note);
             containerBridgeActions.setVisibility(View.VISIBLE);
         } else if (bridgeStatus == MouseBridgeClient.Status.SECURITY_BLOCKED) {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_warn_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_warn_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_warn, R.drawable.ic_warning, R.color.status_warn_text,
+                    R.drawable.bg_badge_warn, R.string.badge_blocked);
             tvInjectionMode.setText(R.string.injection_mode_bridge_security);
             tvInjectionModeNote.setText(R.string.injection_mode_security_note);
             containerBridgeActions.setVisibility(View.VISIBLE);
         } else {
-            cardInjectionMode.setBackgroundColor(getColor(R.color.status_info_bg));
-            tvInjectionMode.setTextColor(getColor(R.color.status_info_text));
+            applyEngineCardStyle(
+                    R.drawable.bg_status_info, R.drawable.ic_bolt, R.color.status_info_text,
+                    R.drawable.bg_badge_info, R.string.badge_fallback);
             tvInjectionMode.setText(R.string.injection_mode_split_hole);
             tvInjectionModeNote.setText(R.string.injection_mode_split_note);
             containerBridgeActions.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void applyEngineCardStyle(
+            int cardBgRes, int iconRes, int textColorRes, int badgeBgRes, int badgeTextRes) {
+        cardInjectionMode.setBackgroundResource(cardBgRes);
+        ivInjectionMode.setImageResource(iconRes);
+        int textColor = getColor(textColorRes);
+        tvInjectionMode.setTextColor(textColor);
+        tvEngineBadge.setBackgroundResource(badgeBgRes);
+        tvEngineBadge.setTextColor(textColor);
+        tvEngineBadge.setText(badgeTextRes);
     }
 
     @Override

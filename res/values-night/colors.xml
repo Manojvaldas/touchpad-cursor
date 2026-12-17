@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Surfaces (Material 3 tonal dark palette) -->
+    <color name="bg_screen">#0E1218</color>
+    <color name="bg_card">#171D26</color>
+    <color name="bg_card_subtle">#1E2633</color>
+    <color name="card_stroke">#273142</color>
+    <color name="divider">#232C3B</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#EFF3F8</color>
+    <color name="text_secondary">#9AA7B8</color>
+    <color name="text_tertiary">#718096</color>
+    <color name="text_on_accent">#081E3F</color>
+
+    <!-- Brand & Accents -->
+    <color name="accent">#7AB2FF</color>
+    <color name="accent_dark">#5296F5</color>
+    <color name="accent_container">#172B47</color>
+    <color name="accent_container_stroke">#274878</color>
+    <color name="accent_on_container">#B8D7FF</color>
+    <color name="ripple_light">#337AB2FF</color>
+    <color name="ripple_on_accent">#33081E3F</color>
+
+    <!-- Hero toggle card states -->
+    <color name="hero_active_bg">#162A46</color>
+    <color name="hero_active_stroke">#3B76CC</color>
+    <color name="hero_inactive_bg">#171D26</color>
+    <color name="hero_inactive_stroke">#273142</color>
+
+    <!-- Status cards & badges -->
+    <color name="status_ok_bg">#11281D</color>
+    <color name="status_ok_stroke">#1F5238</color>
+    <color name="status_ok_text">#7EE2A8</color>
+    <color name="status_ok_badge_bg">#1A3F2D</color>
+
+    <color name="status_warn_bg">#2B1E10</color>
+    <color name="status_warn_stroke">#5E3D19</color>
+    <color name="status_warn_text">#FFBE73</color>
+    <color name="status_warn_badge_bg">#422C14</color>
+
+    <color name="status_info_bg">#13233A</color>
+    <color name="status_info_stroke">#25446E</color>
+    <color name="status_info_text">#8FC0FF</color>
+    <color name="status_info_badge_bg">#1C3456</color>
+
+    <!-- Pills / chips -->
+    <color name="chip_bg">#222C3C</color>
+    <color name="chip_text">#B9D3F5</color>
+    <color name="btn_secondary_bg">#212B3B</color>
+    <color name="btn_secondary_stroke">#324159</color>
+    <color name="btn_secondary_text">#9BC4FF</color>
+
+    <!-- Switch custom colors -->
+    <color name="switch_track_off">#364154</color>
+    <color name="switch_track_on">#7AB2FF</color>
+    <color name="switch_thumb_off">#CBD5E1</color>
+    <color name="switch_thumb_on">#081E3F</color>
+</resources>

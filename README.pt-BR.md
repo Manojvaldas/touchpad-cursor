@@ -18,9 +18,9 @@ As margens da tela permanecem sempre livres para que os gestos de navegação do
 
 ## Capturas de Tela
 
-| Cursor flutuante, contorno do touchpad e Motor V5 ativo | Arraste, atraso do clique, aparência e gestos |
-| :---: | :---: |
-| <img src="docs/screenshots/cursor-overlay-v5.png" alt="Cursor flutuante e Motor Evdev V5 autenticado" width="280" /> | <img src="docs/screenshots/settings-gestures.png" alt="Ativação do arraste, atraso do clique e referência de gestos" width="280" /> |
+| Modo Escuro (Motor V5 ativo) | Modo Claro (DayNight) | Aparência e Gestos |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/ui-dark-home.png" alt="Modo Escuro com Motor Evdev V5 autenticado" width="240" /> | <img src="docs/screenshots/ui-light-home.png" alt="Modo Claro da tela de Ajustes" width="240" /> | <img src="docs/screenshots/ui-dark-gestures.png" alt="Aparência e referência visual de gestos" width="240" /> |
 
 ---
 
@@ -41,7 +41,8 @@ As margens da tela permanecem sempre livres para que os gestos de navegação do
 
 - **Pausa automática com o teclado:** detecta janelas `TYPE_INPUT_METHOD` via `getWindows()` (sem ler texto de tela), oculta o cursor e devolve 100% da tela ao teclado enquanto aberto.
 - **Ativação automática em paisagem (90° e 270°):** ativa o touchpad ao girar para paisagem e desativa ao voltar para retrato. Se o ponteiro já estiver ligado manualmente em retrato, ele **permanece ligado** ao retornar de paisagem.
-- **Notificação persistente:** ações rápidas para **Pausar/Retomar**, **Ajustes** e **Sair**.
+- **Notificação persistente e atalho nos Quick Settings:** ações rápidas para **Pausar/Retomar**, **Ajustes** e **Sair**, além de um botão nativo (`Touchpad`) na central de controle do Android para ligar/desligar com 1 toque.
+- **Interface moderna Claro/Escuro e ícone Material You:** tema DayNight automático e ícone adaptativo monocromático mantendo zero bibliotecas externas.
 - **Aparência em tempo real:** contorno da área do touchpad (`1 dp` azul translúcido) e anel de confirmação de clique alternáveis sem reiniciar o serviço.
 
 ---

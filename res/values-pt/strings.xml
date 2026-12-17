@@ -83,4 +83,36 @@
 
     <string name="toast_touchpad_deactivated">Modo touchpad desativado</string>
     <string name="toast_enable_service_first">Ative o serviço de acessibilidade \"Touchpad Cursor\" primeiro</string>
+
+    <string name="hero_subtitle_active">Cursor visível — toque para desativar</string>
+    <string name="diag_show">Detalhes técnicos ▾</string>
+    <string name="diag_hide">Ocultar detalhes ▴</string>
+
+    <string name="badge_v5">V5 • 120 FPS</string>
+    <string name="badge_partial">V5</string>
+    <string name="badge_update">Atualizar</string>
+    <string name="badge_auth">Token</string>
+    <string name="badge_blocked">Bloqueado</string>
+    <string name="badge_fallback">Padrão</string>
+    <string name="badge_pending">Aguardando</string>
+
+    <string name="tile_label">Touchpad</string>
+    <string name="tile_subtitle_active">Ativo</string>
+    <string name="tile_subtitle_inactive">Desligado</string>
+    <string name="tile_subtitle_setup">Configurar</string>
+
+    <string name="gesture_chip_move">1 dedo deslizar</string>
+    <string name="gesture_desc_move">Move o cursor flutuante</string>
+    <string name="gesture_chip_tap">1 toque curto</string>
+    <string name="gesture_desc_tap">Clique esquerdo (&lt; 320 ms)</string>
+    <string name="gesture_chip_double_tap">2 toques</string>
+    <string name="gesture_desc_double_tap">Clique duplo travado no cursor</string>
+    <string name="gesture_chip_drag">2× e segurar</string>
+    <string name="gesture_desc_drag">Arraste simultâneo ao vivo (ou segurar 1 dedo)</string>
+    <string name="gesture_chip_scroll">2 dedos</string>
+    <string name="gesture_desc_scroll">Rolagem 120 FPS (vertical ou horizontal)</string>
+    <string name="gesture_chip_right_click">2 dedos toque</string>
+    <string name="gesture_desc_right_click">Clique direito / menu de contexto</string>
+    <string name="gesture_chip_three_fingers">3 dedos</string>
+    <string name="gesture_desc_three_fingers">Desativa o modo touchpad</string>
 </resources>

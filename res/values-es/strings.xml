@@ -83,4 +83,36 @@
 
     <string name="toast_touchpad_deactivated">Modo touchpad desactivado</string>
     <string name="toast_enable_service_first">Activa primero el servicio de accesibilidad \"Touchpad Cursor\"</string>
+
+    <string name="hero_subtitle_active">Cursor visible — toca para desactivar</string>
+    <string name="diag_show">Detalles técnicos ▾</string>
+    <string name="diag_hide">Ocultar detalles ▴</string>
+
+    <string name="badge_v5">V5 • 120 FPS</string>
+    <string name="badge_partial">V5</string>
+    <string name="badge_update">Actualizar</string>
+    <string name="badge_auth">Token</string>
+    <string name="badge_blocked">Bloqueado</string>
+    <string name="badge_fallback">Estándar</string>
+    <string name="badge_pending">Esperando</string>
+
+    <string name="tile_label">Touchpad</string>
+    <string name="tile_subtitle_active">Activo</string>
+    <string name="tile_subtitle_inactive">Apagado</string>
+    <string name="tile_subtitle_setup">Configurar</string>
+
+    <string name="gesture_chip_move">1 dedo deslizar</string>
+    <string name="gesture_desc_move">Mueve el cursor flotante</string>
+    <string name="gesture_chip_tap">1 toque corto</string>
+    <string name="gesture_desc_tap">Clic izquierdo (&lt; 320 ms)</string>
+    <string name="gesture_chip_double_tap">2 toques</string>
+    <string name="gesture_desc_double_tap">Doble clic fijado en el cursor</string>
+    <string name="gesture_chip_drag">2× y mantener</string>
+    <string name="gesture_desc_drag">Arrastre simultáneo en vivo (o mantener 1 dedo)</string>
+    <string name="gesture_chip_scroll">2 dedos</string>
+    <string name="gesture_desc_scroll">Desplazamiento 120 FPS (vertical u horizontal)</string>
+    <string name="gesture_chip_right_click">2 dedos toque</string>
+    <string name="gesture_desc_right_click">Clic derecho / menú contextual</string>
+    <string name="gesture_chip_three_fingers">3 dedos</string>
+    <string name="gesture_desc_three_fingers">Desactiva el modo touchpad</string>
 </resources>

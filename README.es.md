@@ -18,9 +18,9 @@ Los bordes de la pantalla permanecen siempre libres para que los gestos de naveg
 
 ## Capturas de Pantalla
 
-| Cursor flotante, contorno del touchpad y Motor V5 activo | Arrastre, retraso del clic, apariencia y gestos |
-| :---: | :---: |
-| <img src="docs/screenshots/cursor-overlay-v5.png" alt="Cursor flotante y Motor Evdev V5 autenticado" width="280" /> | <img src="docs/screenshots/settings-gestures.png" alt="Activación del arrastre, retraso del clic y referencia de gestos" width="280" /> |
+| Modo Oscuro (Motor V5 activo) | Modo Claro (DayNight) | Apariencia y Gestos |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/ui-dark-home.png" alt="Modo Oscuro con Motor Evdev V5 autenticado" width="240" /> | <img src="docs/screenshots/ui-light-home.png" alt="Modo Claro de la pantalla de Ajustes" width="240" /> | <img src="docs/screenshots/ui-dark-gestures.png" alt="Apariencia y referencia visual de gestos" width="240" /> |
 
 ---
 
@@ -41,7 +41,8 @@ Los bordes de la pantalla permanecen siempre libres para que los gestos de naveg
 
 - **Pausa automática con el teclado:** detecta ventanas `TYPE_INPUT_METHOD` mediante `getWindows()` (sin leer texto en pantalla), oculta el cursor y devuelve el 100% de la pantalla al teclado mientras está abierto.
 - **Activación automática en horizontal (90° / 270°):** activa el touchpad al girar a horizontal y lo desactiva al volver a vertical. Si el cursor ya estaba activado manualmente en vertical, **permanece activo** al regresar de horizontal.
-- **Notificación persistente:** accesos rápidos para **Pausar/Reanudar**, abrir **Ajustes** o **Salir**.
+- **Notificación persistente y acceso en Ajustes Rápidos:** accesos rápidos para **Pausar/Reanudar**, abrir **Ajustes** o **Salir**, además de un botón nativo (`Touchpad`) en el panel de Ajustes Rápidos de Android.
+- **Interfaz moderna Claro/Oscuro e icono Material You:** tema DayNight automático e icono adaptativo monocromático sin librerías externas.
 - **Apariencia en tiempo real:** contorno azul translúcido de `1 dp` y anillo de confirmación de clic activables sin reiniciar el servicio.
 
 ---

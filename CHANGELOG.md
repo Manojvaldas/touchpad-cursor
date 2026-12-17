@@ -2,6 +2,14 @@
 
 All notable changes to **Touchpad Cursor** are documented in this file.
 
+## [3.7.0] - Build 12
+
+### Added
+- **Modern DayNight UI Redesign (zero third-party libraries):** automatic Light & Dark mode (`res/values-night/`), Material-3-inspired tonal palette, rounded cards (`18–20 dp`), custom header with version badge, interactive Hero Toggle card, vector section icons, pill buttons with ripple feedback, collapsible technical diagnostics, and visual gesture reference chips.
+- **Adaptive Material You Launcher Icon:** `<adaptive-icon>` with layered foreground, gradient background, and Android 13+ `<monochrome>` themed icon.
+- **Quick Settings Tile (`TouchpadTileService`):** native Android Quick Settings tile to toggle Touchpad Mode directly from the system shade with live state sync (API 24+, zero extra permissions, Android 14 `PendingIntent` safe).
+- Updated trilingual strings (`EN`, `PT`, `ES`) and README screenshots showcasing both Light and Dark themes.
+
 ## [3.6.1] - Build 11
 
 ### Security

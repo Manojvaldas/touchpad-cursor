@@ -109,6 +109,29 @@ public final class TouchpadAccessibilityService extends AccessibilityService
         return s != null && s.serviceConnected;
     }
 
+    public static boolean isTouchpadCurrentlyActive() {
+        TouchpadAccessibilityService s = instance;
+        return s != null && s.serviceConnected && s.touchpadEnabled && !s.pausedByUser;
+    }
+
+    public static void toggleFromQuickSettings() {
+        final TouchpadAccessibilityService s = instance;
+        if (s == null || !s.serviceConnected) {
+            return;
+        }
+        s.mainHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                if (!s.serviceConnected) {
+                    return;
+                }
+                boolean nextEnable = !s.touchpadEnabled || s.pausedByUser;
+                s.landscapeController.onManualToggle(nextEnable);
+                s.setTouchpadActiveInternal(nextEnable, true);
+            }
+        });
+    }
+
     public static InjectionMode getCurrentInjectionMode() {
         TouchpadAccessibilityService s = instance;
         if (s != null && s.gestureInjector != null) {
@@ -676,6 +699,7 @@ public final class TouchpadAccessibilityService extends AccessibilityService
     }
 
     private void notifyStatusListener() {
+        TouchpadTileService.requestTileSync(this);
         StatusListener l = statusListener;
         if (l != null) {
             mainHandler.post(new Runnable() {

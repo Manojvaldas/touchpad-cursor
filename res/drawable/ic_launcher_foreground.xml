@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Translucent touchpad frame inside safe zone (24..84) -->
+    <path
+        android:fillColor="#1AFFFFFF"
+        android:strokeColor="#B3FFFFFF"
+        android:strokeWidth="2.4"
+        android:pathData="M33,27 L75,27 C78.3,27 81,29.7 81,33 L81,75 C81,78.3 78.3,81 75,81 L33,81 C29.7,81 27,78.3 27,75 L27,33 C27,29.7 29.7,27 33,27 Z" />
+    <!-- Subtle touchpad divider hint at bottom -->
+    <path
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M38,71 L70,71" />
+    <!-- Crisp cursor arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#0D3C7A"
+        android:strokeWidth="2.0"
+        android:strokeLineJoin="round"
+        android:pathData="M43,36 L43,64 L50.2,57.4 L55.4,66.8 L59.6,64.5 L54.4,55.1 L63.8,54.8 Z" />
+</vector>
